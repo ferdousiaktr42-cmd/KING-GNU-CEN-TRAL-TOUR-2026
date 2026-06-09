@@ -6,101 +6,148 @@
 <title>King Gnu CEN+RAL Tour 2026</title>
 
 <style>
-body{
+*{
     margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
     font-family:Arial, sans-serif;
-    background:#111;
-    color:white;
+    background:#0d0d0d;
+    color:#fff;
     text-align:center;
 }
 
 .hero{
-    padding:80px 20px;
-    background:linear-gradient(135deg,#000,#222);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:
+    linear-gradient(rgba(0,0,0,.75), rgba(0,0,0,.75)),
+    url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=1600');
+    background-size:cover;
+    background-position:center;
 }
 
 h1{
-    font-size:40px;
-    margin-bottom:10px;
+    font-size:48px;
+    margin-bottom:15px;
 }
 
-p{
-    font-size:18px;
+.subtitle{
+    font-size:20px;
     max-width:700px;
-    margin:auto;
+    line-height:1.6;
+    margin-bottom:30px;
+}
+
+.countdown{
+    font-size:24px;
+    margin-bottom:30px;
+    font-weight:bold;
 }
 
 .btn{
     display:inline-block;
-    margin-top:30px;
-    padding:15px 35px;
-    background:#ff3b30;
-    color:white;
+    padding:18px 45px;
+    font-size:22px;
     text-decoration:none;
-    font-size:20px;
-    border-radius:8px;
+    color:#fff;
+    background:#ff2d55;
+    border-radius:50px;
     font-weight:bold;
+    transition:0.3s;
 }
 
 .btn:hover{
-    opacity:0.9;
+    transform:scale(1.05);
 }
 
-.features{
-    padding:40px 20px;
+.section{
+    padding:60px 20px;
 }
 
-.feature-box{
+.card{
+    max-width:700px;
     margin:15px auto;
-    max-width:500px;
-    padding:15px;
-    background:#1c1c1c;
-    border-radius:8px;
+    background:#181818;
+    padding:20px;
+    border-radius:15px;
+    font-size:18px;
 }
 
 footer{
-    padding:20px;
+    padding:25px;
     background:#000;
-    font-size:14px;
+    color:#999;
 }
 </style>
 </head>
-
 <body>
 
-<section class="hero">
-    <h1>🎵 King Gnu CEN+RAL Tour 2026 🎵</h1>
+<div class="hero">
 
-    <p>
-        Join fans from around the world and stay updated with the latest
-        tour information, ticket opportunities and exclusive news.
-    </p>
+<h1>🎵 KING GNU<br>CEN+RAL TOUR 2026</h1>
 
-    <a class="btn"
-    href="https://sr.wafftab.com/t/clk?id=zVs4N9Cz0zudRP5Sv&s1=subaffiliate&s2=clickid">
-    REGISTER NOW
-    </a>
-</section>
+<p class="subtitle">
+Experience the excitement. Stay updated with tour announcements,
+ticket opportunities and exclusive fan access.
+</p>
 
-<section class="features">
-
-<div class="feature-box">
-    ⭐ Exclusive Tour Updates
+<div class="countdown" id="countdown">
+Loading...
 </div>
 
-<div class="feature-box">
-    🎫 Ticket Information
+<a class="btn"
+href="https://sr.wafftab.com/t/clk?id=zVs4N9Cz0zudRP5Sv&s1=subaffiliate&s2=clickid">
+REGISTER NOW
+</a>
+
 </div>
 
-<div class="feature-box">
-    🎶 Concert News & Announcements
+<div class="section">
+
+<div class="card">
+🎫 Access tour registration opportunities
 </div>
 
-</section>
+<div class="card">
+🎶 Receive important event updates
+</div>
+
+<div class="card">
+⭐ Join thousands of fans worldwide
+</div>
+
+</div>
 
 <footer>
-© 2026 Fan Registration Page
+© 2026 Fan Registration Portal
 </footer>
+
+<script>
+
+const targetDate = new Date("December 31, 2026 23:59:59").getTime();
+
+setInterval(function(){
+
+const now = new Date().getTime();
+const distance = targetDate - now;
+
+const days = Math.floor(distance / (1000*60*60*24));
+const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+
+document.getElementById("countdown").innerHTML =
+"⏳ " + days + " Days " + hours + " Hours " + minutes + " Minutes Left";
+
+},1000);
+
+</script>
 
 </body>
 </html>
